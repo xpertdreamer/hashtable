@@ -70,7 +70,7 @@ tableInsert(HASHTABLE *table, const char* key, const char* value)
   int i = getHash(item->key, table->size, 0);
   ITEM* current = table->items[i];
   int j = 1;
-  while (current != NULL)
+  while (current != NULL && current != &DELETED)
   {
     i = getHash(item->key, table->size, j);
     current = table->items[i];
@@ -88,7 +88,9 @@ tableSearch(HASHTABLE* table, const char* key)
   int j = 1;
   while (item != NULL)
   {
-    if (strcmp(item->key, key)) return item->value;
+    if (item != &DELETED) {
+      if (strcmp(item->key, key)) return item->value;
+    }
     i = getHash(key, table->size, j);
     item = table->items[i];
     j++;
