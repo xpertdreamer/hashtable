@@ -95,3 +95,26 @@ tableSearch(HASHTABLE* table, const char* key)
   }
   return NULL;
 }
+
+void
+tableDelete(HASHTABLE* table, const char* key)
+{
+  int i = getHash(key, table->size, 0);
+  ITEM* item = table->items[i];
+  int j = 1;
+  while (item != NULL)
+  {
+    if (item != &DELETED)
+    {
+      if (strcmp(item->key, key) == 0)
+      {
+        deleteItem(item);
+        table->items[i] = &DELETED;
+      }
+    }
+    i = getHash(key, table->size, j);
+    item = table->items[i];
+    j++;
+  }
+  ++table->count;
+}
