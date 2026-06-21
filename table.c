@@ -1,6 +1,7 @@
 #include "table.h"
 #include "stdlib.h"
 #include "string.h"
+#include "math.h"
 
 static ITEM
 *newItem(const char *key, const char *value)
@@ -39,4 +40,17 @@ deleteTable(HASHTABLE *table)
   }
   free(table->items);
   free(table);
+}
+
+static int
+calcHash(const char *string, const int a, const int num)
+{
+  long hash = 0;
+  int stringLen = strlen(string);
+  for (int i = 0; i < stringLen; ++i)
+  {
+    hash += pow(a, stringLen - (i+1)) * *(string + i);
+    hash = hash % num;
+  }
+  return (int)hash;
 }
