@@ -70,8 +70,17 @@ tableInsert(HASHTABLE *table, const char* key, const char* value)
   int i = getHash(item->key, table->size, 0);
   ITEM* current = table->items[i];
   int j = 1;
-  while (current != NULL && current != &DELETED)
+  while (current != NULL)
   {
+    if (current != &DELETED)
+    {
+      if (strcmp(current->key, key) == 0)
+      {
+        deleteItem(current);
+        table->items[i] = item;
+        return;
+      }
+    }
     i = getHash(item->key, table->size, j);
     current = table->items[i];
     j++;
