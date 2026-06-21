@@ -12,4 +12,7 @@ typedef struct {
   ITEM** items;
 } HASHTABLE;
 
+HASHTABLE *newTable();
+void deleteTable(HASHTABLE *table);
+
 #endif // TABLE_H_
