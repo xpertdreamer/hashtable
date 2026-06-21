@@ -54,3 +54,11 @@ calcHash(const char *string, const int a, const int num)
   }
   return (int)hash;
 }
+
+static int
+getHash(const char* string, const int num, const int attempt)
+{
+  const int a = calcHash(string, PRIME1, num);
+  const int b = calcHash(string, PRIME2, num);
+  return (a + (attempt * (b + 1))) % num;
+}
