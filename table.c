@@ -79,3 +79,19 @@ tableInsert(HASHTABLE *table, const char* key, const char* value)
   table->items[i] = item;
   ++table->count;
 }
+
+char*
+tableSearch(HASHTABLE* table, const char* key)
+{
+  int i = getHash(key, table->size, 0);
+  ITEM* item = table->items[i];
+  int j = 1;
+  while (item != NULL)
+  {
+    if (strcmp(item->key, key)) return item->value;
+    i = getHash(key, table->size, j);
+    item = table->items[i];
+    j++;
+  }
+  return NULL;
+}

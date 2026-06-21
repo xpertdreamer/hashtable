@@ -18,5 +18,6 @@ typedef struct {
 HASHTABLE *newTable();
 void deleteTable(HASHTABLE *table);
 void tableInsert(HASHTABLE *table, const char* key, const char* value);
+char* tableSearch(HASHTABLE* table, const char* key);
 
 #endif // TABLE_H_
