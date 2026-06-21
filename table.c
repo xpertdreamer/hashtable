@@ -62,3 +62,20 @@ getHash(const char* string, const int num, const int attempt)
   const int b = calcHash(string, PRIME2, num);
   return (a + (attempt * (b + 1))) % num;
 }
+
+void
+tableInsert(HASHTABLE *table, const char* key, const char* value)
+{
+  ITEM* item = newItem(key, value);
+  int i = getHash(item->key, table->size, 0);
+  ITEM* current = table->items[i];
+  int j = 1;
+  while (current != NULL)
+  {
+    i = getHash(item->key, table->size, j);
+    current = table->items[i];
+    j++;
+  }
+  table->items[i] = item;
+  ++table->count;
+}
